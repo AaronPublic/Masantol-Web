@@ -270,3 +270,37 @@
 .home-card__media--contain img {
   object-fit: contain;
 }
+
+/* ---------- Small phones (under 400px) ---------- */
+@media (max-width: 399px) {
+  .home-hero h1 {
+    font-size: 2rem;
+  }
+
+  .home-hero__actions .btn {
+    width: 100%;
+  }
+
+  .home-facts__item {
+    padding: var(--space-2) var(--space-1);
+  }
+
+  .home-facts__item dt {
+    font-size: 0.75rem;
+  }
+
+  .home-facts__item dd {
+    font-size: 1.35rem;
+    white-space: nowrap;
+  }
+
+  .home-mayor .btn {
+    width: 100%;
+  }
+}
+
+/* Keep the tagline button on one line next to the text */
+.home-tagline .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}

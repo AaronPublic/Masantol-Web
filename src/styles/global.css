@@ -164,6 +164,8 @@ a:hover {
   border-radius: var(--radius-full);
   font-weight: 600;
   font-size: 1rem;
+  text-align: center;
+  line-height: 1.3;
   text-decoration: none;
   cursor: pointer;
   transition: background-color var(--duration) var(--ease),
@@ -244,4 +246,23 @@ main:focus {
 /* Reserve space while a page is loading (prevents layout jump) */
 .page-loading {
   min-height: 100vh;
+}
+
+/* Small phones: slightly tighter buttons so labels stay on one line */
+@media (max-width: 399px) {
+  .btn {
+    padding-inline: 1rem;
+    font-size: 0.9375rem;
+  }
+}
+
+/* Large desktop monitors: a little wider and larger, so the page doesn't look tiny */
+@media (min-width: 1920px) {
+  :root {
+    --container: 1360px;
+  }
+
+  html {
+    font-size: 112.5%;
+  }
 }
