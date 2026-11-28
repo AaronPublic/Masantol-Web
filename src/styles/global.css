@@ -1,0 +1,247 @@
+/* ==========================================================
+   Global styles: design tokens, reset, and shared helpers.
+   Page-specific styles live next to each page (pages/*.css).
+   ========================================================== */
+
+:root {
+  /* Colors — green, yellow, white */
+  --green-900: #0e3b22;
+  --green-800: #145030;
+  --green-700: #1e6b3a;
+  --green-500: #3f9a5c;
+  --green-100: #e6f2ea;
+  --yellow-500: #e0ae00;
+  --yellow-400: #f5c518;
+  --yellow-100: #fff6d6;
+  --white: #ffffff;
+  --cream: #fffdf6;
+
+  /* Semantic tokens */
+  --color-bg: var(--white);
+  --color-surface: var(--cream);
+  --color-text: #1c2b22;
+  --color-text-muted: #4a5a50;
+  --color-heading: var(--green-900);
+  --color-primary: var(--green-700);
+  --color-primary-hover: var(--green-800);
+  --color-accent: var(--yellow-400);
+  --color-border: #d7e6dc;
+
+  /* Typography */
+  --font-heading: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Spacing (8px scale) */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+  --space-12: 6rem;
+
+  /* Shape & elevation */
+  --radius-sm: 8px;
+  --radius: 16px;
+  --radius-full: 999px;
+  --shadow-sm: 0 1px 3px rgba(14, 59, 34, 0.08);
+  --shadow-md: 0 8px 24px rgba(14, 59, 34, 0.1);
+  --shadow-lg: 0 16px 40px rgba(14, 59, 34, 0.16);
+
+  /* Layout & motion */
+  --container: 1200px;
+  --header-height: 72px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration: 200ms;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-heading);
+  color: var(--color-heading);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2.25rem, 5vw + 1rem, 4rem); font-weight: 700; }
+h2 { font-size: clamp(1.75rem, 2.5vw + 1rem, 2.5rem); font-weight: 700; }
+h3 { font-size: 1.25rem; font-weight: 600; }
+
+p {
+  margin: 0 0 var(--space-2);
+  max-width: 70ch;
+}
+
+a {
+  color: var(--color-primary);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+/* Visible focus ring for keyboard users */
+:focus-visible {
+  outline: 3px solid var(--yellow-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Shared helpers ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+}
+
+.section {
+  padding-block: var(--space-8);
+}
+
+.section--tinted {
+  background: var(--green-100);
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-2);
+  z-index: 1000;
+  padding: var(--space-1) var(--space-2);
+  background: var(--yellow-400);
+  color: var(--green-900);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  top: var(--space-1);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--duration) var(--ease),
+    color var(--duration) var(--ease), transform var(--duration) var(--ease);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--primary {
+  background: var(--yellow-400);
+  color: var(--green-900);
+}
+
+.btn--primary:hover {
+  background: var(--yellow-500);
+  color: var(--green-900);
+}
+
+.btn--green {
+  background: var(--green-700);
+  color: var(--white);
+}
+
+.btn--green:hover {
+  background: var(--green-800);
+  color: var(--white);
+}
+
+.btn--outline {
+  border-color: currentColor;
+  color: var(--white);
+}
+
+.btn--outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+}
+
+.placeholder-text {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+@media (min-width: 768px) {
+  .container { padding-inline: var(--space-4); }
+  .section { padding-block: var(--space-12); }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hidden visually but still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* <main> receives focus on page change; no outline needed there */
+main:focus {
+  outline: none;
+}
+
+/* Reserve space while a page is loading (prevents layout jump) */
+.page-loading {
+  min-height: 100vh;
+}

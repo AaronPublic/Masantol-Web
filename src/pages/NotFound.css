@@ -1,0 +1,35 @@
+.not-found {
+  display: flex;
+  align-items: center;
+  min-height: 60vh;
+  padding-block: var(--space-8);
+  text-align: center;
+  background: linear-gradient(180deg, var(--green-100) 0%, var(--white) 100%);
+}
+
+.not-found .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.not-found__icon {
+  color: var(--green-700);
+}
+
+.not-found__code {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--yellow-500);
+}
+
+.not-found h1 {
+  font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem);
+}
+
+.not-found p {
+  color: var(--color-text-muted);
+}

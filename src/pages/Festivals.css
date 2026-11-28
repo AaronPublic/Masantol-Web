@@ -1,0 +1,139 @@
+/* ---------- Festival cards ---------- */
+.fest-list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.fest-card {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-3);
+  background: var(--cream);
+  border: 1px solid var(--color-border);
+  border-left: 6px solid var(--yellow-400);
+  border-radius: var(--radius);
+}
+
+.fest-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--green-700);
+  color: var(--yellow-400);
+}
+
+.fest-card__when {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: var(--space-1);
+  padding: 0.2rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: var(--yellow-100);
+  color: var(--green-900);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.fest-card p:last-child {
+  margin: 0;
+}
+
+/* ---------- Gallery ---------- */
+.fest-gallery {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fest-gallery figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  aspect-ratio: 3 / 2;
+  background: var(--green-100);
+}
+
+.fest-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms var(--ease);
+}
+
+.fest-gallery figure:hover img {
+  transform: scale(1.04);
+}
+
+/* ---------- Attractions ---------- */
+.fest-attractions {
+  display: grid;
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fest-attraction {
+  position: relative;
+  padding: var(--space-4) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--green-900);
+  color: #e3efe7;
+}
+
+.fest-attraction h3 {
+  color: var(--white);
+}
+
+.fest-attraction p {
+  margin: 0;
+}
+
+.fest-attraction__icon {
+  color: var(--yellow-400);
+  margin-bottom: var(--space-2);
+}
+
+.fest-attraction__status {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  padding: 0.2rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: var(--yellow-400);
+  color: var(--green-900);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (min-width: 768px) {
+  .fest-list,
+  .fest-attractions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fest-gallery {
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: repeat(2, 1fr);
+  }
+
+  /* First photo is large, the other two stack beside it */
+  .fest-gallery li:first-child {
+    grid-row: span 2;
+  }
+
+  .fest-gallery li:first-child figure {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
